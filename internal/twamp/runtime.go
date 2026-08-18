@@ -15,7 +15,13 @@ import (
 var ErrMode = errors.New("twamp mode denied")
 
 func WrapModeDenied(op, mode string) error {
-	return errors.New(op + ": mode " + mode + ": " + ErrMode.Error())
+	if strings.TrimSpace(op) == "" {
+		op = "negotiate"
+	}
+	if strings.TrimSpace(mode) == "" {
+		mode = "unknown"
+	}
+	return fmt.Errorf("%s: mode %s: %w", op, mode, ErrMode)
 }
 
 func DumpSessionLog(path, body string) error {
